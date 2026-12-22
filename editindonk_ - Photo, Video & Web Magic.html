@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>editindonk_ | Photo, Video & Web Magic - Bikin Fotomu Makin Keren</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#070f15',        // Deep dark navy/black
+                            surface: '#0e1b24',   // Card surface gelap
+                            surfaceLight: '#152836',
+                            coral: '#f05d4e',     // Oranye koral aksen utama
+                            coralHover: '#ff6e5f',
+                            gold: '#f5b841',      // Kuning emas bintang/magic
+                            goldLight: '#ffe08a',
+                            cyan: '#38bdf8',      // Cyan/teal lembut untuk highlight
+                            cream: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070f15;
+            color: #f8fafc;
+        }
+        /* Efek glassmorphism halus untuk dark mode */
+        .glass-card {
+            background: rgba(14, 27, 36, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom styling untuk Before/After Slider */
+        .ba-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            clip-path: inset(0 50% 0 0);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background-color: #f5b841;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 20;
+            box-shadow: 0 0 12px rgba(245, 184, 65, 0.8);
+        }
+        .ba-handle-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background-color: #f5b841;
+            color: #070f15;
+            border: 3px solid #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            cursor: ew-resize;
+        }
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card.hidden-card {
+            display: none;
+        }
+        .sparkle-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-cream font-sans antialiased selection:bg-brand-gold selection:text-brand-bg">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-brand-bg/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <!-- PETUNJUK: Letakkan file logo kamu bernama "1000016622_2.jpg" di folder yang sama dengan index.html (atau ubah atribut src di bawah) -->
+                    <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform shrink-0">
+                        <div class="w-full h-full rounded-full bg-brand-bg overflow-hidden flex items-center justify-center relative">
+                            <img src="1000016622_2.jpg"
+                                 alt="Logo editindonk_"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                 class="w-full h-full object-cover">
+                            <i class="hidden fa-solid fa-wand-magic-sparkles text-brand-gold text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-2xl text-white tracking-tight leading-none">
+                            editindonk<span class="text-brand-gold">_</span>
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-brand-cyan mt-0.5">Creative Photo &amp; Video</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                    <a href="#beranda" class="hover:text-brand-gold transition-colors">Beranda</a>
+                    <a href="#katalog" class="hover:text-brand-gold transition-colors">Kategori &amp; Harga</a>
+                    <a href="#before-after" class="hover:text-brand-gold transition-colors">Before/After</a>
+                    <a href="#cara-order" class="hover:text-brand-gold transition-colors">Cara Order</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#order" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-brand-coral to-[#e04838] hover:from-brand-coralHover hover:to-brand-coral text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-brand-coral/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Order Sekarang</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden w-10 h-10 rounded-xl bg-brand-surfaceLight text-white flex items-center justify-center border border-white/10 hover:bg-brand-coral transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-brand-surfaceLight font-medium">Beranda</a>
+            <a href="#katalog" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-brand-surfaceLight font-medium">Kategori &amp; Harga</a>
+            <a href="#before-after" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-brand-surfaceLight font-medium">Before/After</a>
+            <a href="#cara-order" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-brand-surfaceLight font-medium">Cara Order</a>
+            <a href="#order" class="block text-center mt-3 bg-brand-coral text-white font-bold py-3 rounded-xl">Order Sekarang</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Dekorasi Background Glow -->
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-brand-coral/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-40 w-[450px] h-[450px] bg-brand-cyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-[350px] h-[350px] bg-brand-gold/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute top-14 left-10 text-brand-gold/40 text-2xl sparkle-float pointer-events-none"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="absolute bottom-24 right-16 text-brand-cyan/40 text-3xl sparkle-float pointer-events-none" style="animation-delay: 1.2s;"><i class="fa-solid fa-star"></i></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 glass-card px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-brand-gold mb-6 border-brand-gold/30">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Photo &amp; Video Magic — Bikin Fotomu Makin Keren</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mb-6 text-white">
+                        Sulap Foto, Video &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold via-brand-coral to-brand-cyan">Website</span> Jadi Makin Keren!
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Solusi lengkap jasa <strong class="text-white">Edit Foto</strong>, <strong class="text-white">Feed Puzzle IG</strong>, <strong class="text-white">Trend CapCut</strong>, <strong class="text-white">Edit Video</strong>, hingga <strong class="text-white">Pembuatan Website</strong> (free domain maupun request domain custom). Cepat, rapi, dan estetik!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-gold hover:bg-brand-goldLight text-brand-bg font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-brand-gold/20 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>Lihat Daftar Harga</span>
+                        </a>
+                        <a href="https://wa.me/6287716440922?text=Halo%20editindonk_%2C%20saya%20mau%20konsultasi%20jasa%20edit%20%2F%20buat%20website%20dong!" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 glass-card hover:bg-brand-surfaceLight text-white font-bold px-7 py-4 rounded-2xl transition-all hover:-translate-y-0.5 border border-white/15">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                            <span>Chat WA: 0877-1644-0922</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Badges -->
+                    <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-8 border-t border-white/10">
+                        <div>
+                            <p class="font-display font-bold text-2xl text-brand-gold">1.500+</p>
+                            <p class="text-xs text-slate-400">Project Selesai</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-brand-coral">24 Jam</p>
+                            <p class="text-xs text-slate-400">Proses Cepat</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-brand-cyan">4.9/5</p>
+                            <p class="text-xs text-slate-400">Kepuasan Klien</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Ilustrasi Visual Brand -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="relative glass-card rounded-[2.5rem] p-5 border border-white/15 shadow-2xl">
+                            <!-- Showcase Logo Neon editindonk_ -->
+                            <div class="flex flex-col items-center mb-4">
+                                <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-[3px] bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 shadow-xl shadow-purple-500/30">
+                                    <div class="w-full h-full rounded-full bg-brand-bg overflow-hidden flex items-center justify-center">
+                                        <!-- PETUNJUK: Kamu bisa mengganti nama file logo ke "1000016622_2.jpg" atau ubah src di bawah -->
+                                        <img src="1000016622_2.jpg"
+                                             alt="Logo Neon editindonk_"
+                                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                             class="w-full h-full object-cover">
+                                        <i class="hidden fa-solid fa-wand-magic-sparkles text-brand-gold text-4xl"></i>
+                                    </div>
+                                </div>
+                                <span class="mt-2.5 text-[11px] font-bold uppercase tracking-widest text-cyan-300">Creative Photo &amp; Video Editing</span>
+                            </div>
+
+                            <div class="bg-brand-surface rounded-2xl p-3 border border-white/10 shadow-xl transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" 
+                                     onerror="this.src='https://placehold.co/600x420/0e1b24/f5b841?text=editindonk_+Magic'"
+                                     alt="Ilustrasi Kamera Editing" 
+                                     class="w-full h-44 object-cover rounded-xl">
+                                <div class="mt-3 flex items-center justify-between px-1">
+                                    <div>
+                                        <p class="font-display font-bold text-white text-sm">Foto, Video &amp; Web Magic</p>
+                                        <p class="text-[11px] text-slate-400">HD • Estetik • Siap Upload</p>
+                                    </div>
+                                    <span class="bg-brand-coral text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Populer</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating badge bawah -->
+                            <div class="mt-5 flex items-center gap-3 bg-brand-bg/90 border border-brand-gold/30 rounded-2xl p-3.5 shadow-lg">
+                                <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-bg flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Bisa Request Website &amp; Domain</p>
+                                    <p class="text-[11px] text-slate-400">Free domain atau custom .com / .id</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTER & KATALOG LAYANAN ==================== -->
+    <section id="katalog" class="py-16 lg:py-24 bg-[#0a151e] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Heading Bagian -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block bg-brand-coral/20 text-brand-coral border border-brand-coral/30 font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">
+                    Katalog Layanan
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                    Pilih Kategori &amp; Paket Sesuai Kebutuhanmu
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Harga transparan dalam Rupiah. Klik filter kategori di bawah untuk melihat layanan favoritmu.
+                </p>
+            </div>
+
+            <!-- Tombol Filter Kategori Interaktif -->
+            <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+                <button data-filter="all" class="filter-btn active bg-brand-gold text-brand-bg font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-brand-gold/20 transition-all hover:scale-105">
+                    Semua
+                </button>
+                <button data-filter="foto" class="filter-btn glass-card text-slate-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:border-brand-coral hover:text-brand-coral">
+                    <i class="fa-solid fa-image mr-1.5"></i>Edit Foto
+                </button>
+                <button data-filter="puzzle" class="filter-btn glass-card text-slate-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:border-brand-coral hover:text-brand-coral">
+                    <i class="fa-solid fa-grip mr-1.5"></i>Feed Puzzle IG
+                </button>
+                <button data-filter="capcut" class="filter-btn glass-card text-slate-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:border-brand-coral hover:text-brand-coral">
+                    <i class="fa-solid fa-bolt mr-1.5"></i>Trend CapCut
+                </button>
+                <button data-filter="video" class="filter-btn glass-card text-slate-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:border-brand-coral hover:text-brand-coral">
+                    <i class="fa-solid fa-clapperboard mr-1.5"></i>Edit Video
+                </button>
+                <button data-filter="website" class="filter-btn glass-card text-slate-200 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all hover:border-brand-cyan hover:text-brand-cyan">
+                    <i class="fa-solid fa-globe mr-1.5"></i>Website
+                </button>
+            </div>
+
+            <!-- Grid Kartu Layanan -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Di-render oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BEFORE / AFTER SLIDER ==================== -->
+    <section id="before-after" class="py-16 lg:py-24 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">
+                    Bukti Hasil Edit
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                    Geser &amp; Lihat Perubahannya!
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Geser garis kuning di tengah ke kiri atau kanan untuk melihat perbandingan foto sebelum (Original) dan sesudah (Color Grading &amp; Magic Edit) oleh <strong class="text-brand-gold">editindonk_</strong>.
+                </p>
+            </div>
+
+            <!-- Interactive Slider Box -->
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-3 sm:p-4 rounded-3xl shadow-2xl border border-white/15">
+                    <div id="ba-slider" class="ba-container rounded-2xl aspect-[16/10] sm:aspect-[16/9] bg-slate-900">
+                        <!-- PETUNJUK: Letakkan file gambar milikmu bernama "foto1.jpg" di folder yang sama dengan file index.html ini -->
+                        <!-- Gambar BEFORE -->
+                        <img src="foto1.jpg" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/1200x675/1e293b/94a3b8?text=Letakkan+foto1.jpg+(BEFORE)'"
+                             alt="Foto Sebelum Diedit" 
+                             class="w-full h-full object-cover grayscale contrast-75 brightness-90 pointer-events-none">
+                        <span class="absolute top-4 right-4 bg-brand-bg/90 text-slate-200 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/20 z-10 pointer-events-none">
+                            Before (Asli)
+                        </span>
+
+                        <!-- Gambar AFTER -->
+                        <div id="ba-after-layer" class="ba-after">
+                            <img src="foto1.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/1200x675/f05d4e/ffffff?text=Letakkan+foto1.jpg+(AFTER+Magic)'"
+                                 alt="Foto Sesudah Diedit" 
+                                 class="w-full h-full object-cover saturate-150 contrast-110 brightness-105 pointer-events-none">
+                            <span class="absolute top-4 left-4 bg-brand-coral text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-lg z-10 pointer-events-none">
+                                After (editindonk_)
+                            </span>
+                        </div>
+
+                        <!-- Handle / Garis Geser -->
+                        <div id="ba-handle" class="ba-handle">
+                            <div class="ba-handle-circle">
+                                <i class="fa-solid fa-left-right text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-slate-400 mt-4">
+                    <i class="fa-solid fa-hand-pointer mr-1 text-brand-gold"></i> Tip: Geser slider menggunakan mouse di laptop atau sentuhan jari di HP.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CARA ORDER (4 LANGKAH MUDAH) ==================== -->
+    <section id="cara-order" class="py-16 lg:py-24 bg-[#0a151e] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-brand-gold/15 text-brand-gold border border-brand-gold/30 font-bold text-xs uppercase tracking-wider px-4 py-1.5 rounded-full mb-3">
+                    Proses Simpel
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                    4 Langkah Mudah Order di editindonk_
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Tidak perlu ribet. Dari konsultasi sampai hasil HD atau website online siap pakai.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-3xl p-6 hover:border-brand-coral/50 hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-coral text-white font-display font-bold text-xl flex items-center justify-center mb-5 shadow-lg shadow-brand-coral/25">1</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Kirim File / Konsep</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Kirim foto, video, atau referensi website lewat WhatsApp (Dokumen) / Google Drive agar kualitas tetap tajam.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:border-brand-gold/50 hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-gold text-brand-bg font-display font-bold text-xl flex items-center justify-center mb-5 shadow-lg shadow-brand-gold/25">2</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Pilih Paket &amp; Bayar</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Pilih layanan yang sesuai, lalu lakukan pembayaran via Transfer Bank atau E-Wallet (QRIS/DANA/OVO).</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:border-brand-cyan/50 hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-cyan text-brand-bg font-display font-bold text-xl flex items-center justify-center mb-5 shadow-lg shadow-brand-cyan/25">3</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Proses Pengerjaan</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Tim kami langsung mengerjakan project kamu dengan rapi. Preview akan dikirim untuk pengecekan &amp; revisi.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 hover:border-green-500/50 hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500 text-brand-bg font-display font-bold text-xl flex items-center justify-center mb-5 shadow-lg shadow-green-500/25">4</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Terima Hasil HD / Live</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">File final HD tanpa watermark atau link website aktif langsung dikirim dan siap kamu gunakan!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORM PEMESANAN & SIMULASI HARGA ==================== -->
+    <section id="order" class="py-16 lg:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-[2rem] shadow-2xl overflow-hidden border border-brand-gold/30">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Kolom Kiri: Estimasi Harga Live -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-[#122634] to-[#08121a] p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                        <div>
+                            <span class="inline-block bg-brand-gold text-brand-bg text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                                Simulasi &amp; Order Cepat
+                            </span>
+                            <h2 class="font-display font-bold text-3xl text-white leading-tight mb-4">
+                                Hitung Estimasi &amp; Pesan via WA
+                            </h2>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                                Pilih layanan dan jumlah item di samping. Total biaya terhitung otomatis dan langsung terhubung ke WhatsApp admin <strong class="text-white">0877-1644-0922</strong>.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-slate-300">
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                                    <span>Konsultasi konsep 100% GRATIS</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-brand-cyan"></i>
+                                    <span>Privasi file klien terjamin aman</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-brand-coral"></i>
+                                    <span>Opsi Website Free Domain &amp; Request Domain</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-10 pt-6 border-t border-white/10">
+                            <p class="text-xs text-slate-400 mb-1">Total Estimasi Biaya:</p>
+                            <p id="live-total-price" class="font-display font-bold text-4xl text-brand-gold">Rp 15.000</p>
+                            <p id="live-total-desc" class="text-xs text-slate-300 mt-1">Edit Foto Dasar × 1 foto</p>
+                            <p id="domain-note-box" class="hidden mt-3 text-[11px] bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30 rounded-xl px-3 py-2">
+                                <i class="fa-solid fa-circle-info mr-1"></i> Harga akhir menyesuaikan pilihan/biaya domain custom (.com, .id, .my.id, dll).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Form Pemesanan -->
+                    <div class="lg:col-span-7 bg-brand-surface/80 p-8 sm:p-10">
+                        <form id="order-form" class="space-y-5">
+                            <div>
+                                <label for="customer-name" class="block text-sm font-bold text-slate-200 mb-1.5">Nama Lengkap / Username IG</label>
+                                <input type="text" id="customer-name" required placeholder="Contoh: Raka Pratama / @rakapratama" 
+                                       class="w-full px-4 py-3 rounded-xl border border-white/15 bg-brand-bg/80 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-brand-coral transition-all text-sm">
+                            </div>
+
+                            <div>
+                                <label for="service-select" class="block text-sm font-bold text-slate-200 mb-1.5">Pilih Paket Layanan</label>
+                                <select id="service-select" class="w-full px-4 py-3 rounded-xl border border-white/15 bg-brand-bg/80 text-white focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-brand-coral transition-all text-sm font-medium">
+                                    <!-- Diisi otomatis via JS -->
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="file-qty" class="block text-sm font-bold text-slate-200 mb-1.5">Jumlah Item</label>
+                                    <div class="flex items-center">
+                                        <button type="button" id="qty-minus" class="w-11 h-11 rounded-l-xl bg-brand-surfaceLight text-white font-bold border border-white/15 hover:bg-brand-coral transition-colors">-</button>
+                                        <input type="number" id="file-qty" value="1" min="1" max="100" required 
+                                               class="w-full h-11 text-center border-y border-white/15 bg-brand-bg/80 font-bold text-white focus:outline-none">
+                                        <button type="button" id="qty-plus" class="w-11 h-11 rounded-r-xl bg-brand-surfaceLight text-white font-bold border border-white/15 hover:bg-brand-coral transition-colors">+</button>
+                                    </div>
+                                </div>
+                                <div class="bg-brand-bg/80 rounded-xl px-4 py-2.5 border border-brand-gold/30 flex flex-col justify-center">
+                                    <span class="text-[11px] font-semibold text-slate-400 uppercase">Subtotal Estimasi</span>
+                                    <span id="form-total-price" class="font-display font-bold text-xl text-brand-coral">Rp 15.000</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="order-notes" class="block text-sm font-bold text-slate-200 mb-1.5">Catatan Tambahan / Konsep / Nama Domain (Opsional)</label>
+                                <textarea id="order-notes" rows="3" placeholder="Contoh: Mau request domain namaku.com, atau feed puzzle tema gelap minimalis, atau trend CapCut beat-sync..." 
+                                          class="w-full px-4 py-3 rounded-xl border border-white/15 bg-brand-bg/80 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-brand-coral transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-brand-coral to-[#e04838] hover:from-brand-coralHover hover:to-brand-coral text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-brand-coral/30 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Kirim Pesanan ke WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL RINGKASAN PESANAN ==================== -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-brand-gold/40 relative">
+            <button id="close-modal" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-brand-coral text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-green-500/20 text-green-400 border border-green-500/30 flex items-center justify-center text-3xl mb-3">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white">Ringkasan Pesanan</h3>
+                <p class="text-xs text-slate-400 mt-1">Cek kembali pesanan kamu sebelum dikirim ke WA admin.</p>
+            </div>
+            <div id="modal-summary" class="bg-brand-bg/90 rounded-2xl p-4 text-sm text-slate-200 space-y-2 mb-6 border border-white/10">
+                <!-- Diisi via JS -->
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="cancel-modal" class="w-full sm:w-1/3 py-3 rounded-xl border border-white/20 font-bold text-sm text-slate-300 hover:bg-white/10 transition-colors">
+                    Ubah
+                </button>
+                <a id="wa-redirect-link" href="#" target="_blank" rel="noopener" class="w-full sm:w-2/3 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm text-center shadow-lg transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Lanjut ke WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6287716440922?text=Halo%20editindonk_%2C%20saya%20tertarik%20dengan%20jasanya!" target="_blank" rel="noopener" aria-label="Chat WhatsApp editindonk_" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-400 text-white flex items-center justify-center text-3xl shadow-2xl shadow-green-500/40 hover:scale-110 transition-all">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#050a0f] text-slate-300 pt-14 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500 shadow-lg shadow-purple-500/25 shrink-0">
+                            <div class="w-full h-full rounded-full bg-brand-bg overflow-hidden flex items-center justify-center">
+                                <!-- PETUNJUK: Letakkan file logo bernama "1000016622_2.jpg" di folder yang sama dengan index.html -->
+                                <img src="1000016622_2.jpg"
+                                     alt="Logo editindonk_"
+                                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                     class="w-full h-full object-cover">
+                                <i class="hidden fa-solid fa-wand-magic-sparkles text-brand-gold text-base"></i>
+                            </div>
+                        </div>
+                        <span class="font-display font-bold text-2xl text-white">editindonk<span class="text-brand-gold">_</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                        Photo &amp; Video Magic — Bikin Fotomu Makin Keren. Melayani edit foto, feed puzzle IG, trend CapCut, edit video, dan pembuatan website modern.
+                    </p>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div>
+                    <h4 class="font-display font-bold text-lg text-brand-gold mb-4">Jam Operasional</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-brand-coral"></i>
+                            <span>Senin – Sabtu: 08.00 – 22.00 WIB</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-clock text-brand-coral"></i>
+                            <span>Minggu / Libur: 10.00 – 20.00 WIB</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-bolt text-brand-cyan"></i>
+                            <span>Fast Respon DM &amp; WhatsApp</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kontak & Sosial Media -->
+                <div>
+                    <h4 class="font-display font-bold text-lg text-brand-gold mb-4">Ikuti &amp; Hubungi Kami</h4>
+                    <div class="space-y-3">
+                        <a href="https://instagram.com/editindonk_" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-200 hover:text-brand-gold transition-colors">
+                            <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </span>
+                            <span>@editindonk_</span>
+                        </a>
+                        <a href="https://wa.me/6287716440922" target="_blank" rel="noopener" class="flex items-center gap-3 text-sm text-slate-200 hover:text-brand-gold transition-colors">
+                            <span class="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center text-white">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </span>
+                            <span>0877-1644-0922 (Admin)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs sm:text-sm text-slate-500">
+                <p>&copy; 2026 <strong class="text-slate-300">editindonk_</strong>. All rights reserved. Dibuat dengan sentuhan magic.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const WA_NUMBER = '6287716440922';
+
+        // Data Lengkap Katalog Layanan editindonk_
+        const servicesData = [
+            // --- EDIT FOTO ---
+            {
+                id: 'edit-foto-dasar',
+                category: 'foto',
+                categoryLabel: 'Edit Foto',
+                name: 'Edit Foto Dasar',
+                subtitle: 'Color Grading & Pencahayaan',
+                price: 15000,
+                unit: 'foto',
+                eta: '± 6-12 Jam',
+                revision: '1x Revisi',
+                icon: 'fa-sliders',
+                badge: 'Hemat',
+                features: ['Koreksi cahaya & kontras', 'Color grading estetik/natural', 'Upscale & pertajam HD']
+            },
+            {
+                id: 'hapus-bg-retouch',
+                category: 'foto',
+                categoryLabel: 'Edit Foto',
+                name: 'Retouch & Hapus Background',
+                subtitle: 'Kulit Halus / Ganti Latar',
+                price: 25000,
+                unit: 'foto',
+                eta: '± 12 Jam',
+                revision: '2x Revisi',
+                icon: 'fa-eraser',
+                badge: 'Populer',
+                features: ['Hapus orang/objek mengganggu', 'Retouch wajah tetap natural', 'Ganti background rapi & presisi']
+            },
+            {
+                id: 'manipulasi-kreatif',
+                category: 'foto',
+                categoryLabel: 'Edit Foto',
+                name: 'Manipulasi Foto Kreatif',
+                subtitle: 'Gabung Foto / Efek Fantasi',
+                price: 50000,
+                unit: 'foto',
+                eta: '1-2 Hari',
+                revision: '3x Revisi',
+                icon: 'fa-wand-magic-sparkles',
+                badge: 'Magic',
+                features: ['Penggabungan beberapa foto', 'Efek pencahayaan & atmosfer', 'Konsep surreal / poster']
+            },
+            // --- FEED PUZZLE IG ---
+            {
+                id: 'feed-puzzle-3x3',
+                category: 'puzzle',
+                categoryLabel: 'Feed Puzzle IG',
+                name: 'Feed Puzzle IG (Grid 3×3)',
+                subtitle: '9 Postingan Nyambung Estetis',
+                price: 90000,
+                unit: 'paket',
+                eta: '1-2 Hari',
+                revision: '2x Revisi',
+                icon: 'fa-grip',
+                badge: 'Favorit',
+                features: ['Desain 9 grid nyambung rapi', 'Sesuai tone/tema brand kamu', 'File terpotong siap upload']
+            },
+            {
+                id: 'feed-puzzle-3x4',
+                category: 'puzzle',
+                categoryLabel: 'Feed Puzzle IG',
+                name: 'Feed Puzzle IG (Grid 3×4 / 3×5)',
+                subtitle: '12-15 Postingan Nyambung',
+                price: 135000,
+                unit: 'paket',
+                eta: '2-3 Hari',
+                revision: '3x Revisi',
+                icon: 'fa-table-cells',
+                badge: 'Pro',
+                features: ['12-15 grid nyambung harmonis', 'Tipografi & elemen estetik', 'Gratis panduan urutan upload']
+            },
+            // --- TREND CAPCUT ---
+            {
+                id: 'trend-capcut',
+                category: 'capcut',
+                categoryLabel: 'Trend CapCut',
+                name: 'Edit Trend CapCut / Reels',
+                subtitle: 'Velocity, Beat Sync & Transisi',
+                price: 35000,
+                unit: 'video',
+                eta: '± 12-24 Jam',
+                revision: '2x Revisi',
+                icon: 'fa-bolt',
+                badge: 'Trending',
+                features: ['Ikuti sound & trend viral TikTok', 'Transisi smooth & velocity', 'Export tajam 1080p 60fps']
+            },
+            // --- EDIT VIDEO ---
+            {
+                id: 'video-cinematic',
+                category: 'video',
+                categoryLabel: 'Edit Video',
+                name: 'Edit Video Cinematic / Promo',
+                subtitle: 'Highlight, Stabilisasi & Grading',
+                price: 120000,
+                unit: 'video',
+                eta: '2-3 Hari',
+                revision: '3x Revisi',
+                icon: 'fa-film',
+                badge: 'Cinematic',
+                features: ['Storytelling & sound design', 'Stabilisasi & color grading film', 'Subtitle / teks dinamis']
+            },
+            // --- WEBSITE ---
+            {
+                id: 'web-free-domain',
+                category: 'website',
+                categoryLabel: 'Pembuatan Website',
+                name: 'Website Free Domain',
+                subtitle: '.vercel.app / .github.io',
+                price: 150000,
+                unit: 'website',
+                eta: '2-4 Hari',
+                revision: '3x Revisi',
+                icon: 'fa-laptop-code',
+                badge: 'Hemat',
+                isCustomDomain: false,
+                features: ['Subdomain gratis (.vercel.app / .github.io)', 'Responsif HP & Laptop', 'Cocok untuk portofolio / undangan / landing page']
+            },
+            {
+                id: 'web-request-domain',
+                category: 'website',
+                categoryLabel: 'Pembuatan Website',
+                name: 'Website Request Domain Custom',
+                subtitle: '.com / .id / .my.id (Menyesuaikan)',
+                price: 250000,
+                unit: 'website',
+                eta: '3-5 Hari',
+                revision: '3x Revisi',
+                icon: 'fa-globe',
+                badge: 'Custom',
+                isCustomDomain: true,
+                priceNote: 'Mulai Rp 250.000 (menyesuaikan harga domain)',
+                features: ['Request domain (.com / .id / .my.id)', 'Harga akhir menyesuaikan biaya domain', 'Setup SSL HTTPS & desain custom modern']
+            }
+        ];
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceSelect = document.getElementById('service-select');
+
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            serviceSelect.innerHTML = '';
+
+            servicesData.forEach(item => {
+                const badgeHtml = item.badge 
+                    ? `<span class="absolute top-4 right-4 ${item.isCustomDomain ? 'bg-brand-cyan text-brand-bg' : 'bg-brand-gold text-brand-bg'} text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">${item.badge}</span>`
+                    : '';
+
+                const featuresHtml = item.features
+                    .map(f => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-cyan mt-1 text-xs"></i><span>${f}</span></li>`)
+                    .join('');
+
+                const priceDisplay = item.isCustomDomain
+                    ? `<div class="font-display font-bold text-2xl text-brand-gold">Mulai ${formatRupiah(item.price)}</div>
+                       <p class="text-[11px] text-brand-cyan font-semibold mt-0.5">*Harga menyesuaikan domain</p>`
+                    : `<span class="font-display font-bold text-2xl text-brand-gold">${formatRupiah(item.price)}</span>
+                       <span class="text-xs text-slate-400 font-medium"> / ${item.unit}</span>`;
+
+                const card = document.createElement('div');
+                card.className = 'service-card glass-card rounded-3xl p-6 hover:border-brand-coral/50 hover:shadow-2xl hover:shadow-brand-coral/10 hover:-translate-y-1 flex flex-col justify-between relative';
+                card.dataset.category = item.category;
+
+                card.innerHTML = `
+                    ${badgeHtml}
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-surfaceLight text-brand-gold border border-white/10 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <span class="text-[11px] font-bold text-brand-coral uppercase tracking-wider">${item.categoryLabel}</span>
+                        <h3 class="font-display font-bold text-xl text-white leading-snug mt-1">${item.name}</h3>
+                        <p class="text-xs text-slate-400 mt-0.5 mb-4">${item.subtitle}</p>
+
+                        <div class="mb-4 pb-4 border-b border-dashed border-white/10">
+                            ${priceDisplay}
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-300 bg-brand-bg/70 border border-white/5 rounded-xl px-3 py-2 mb-4">
+                            <span><i class="fa-regular fa-clock text-brand-coral mr-1"></i>${item.eta}</span>
+                            <span><i class="fa-solid fa-rotate text-brand-cyan mr-1"></i>${item.revision}</span>
+                        </div>
+
+                        <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                            ${featuresHtml}
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('${item.id}')" class="w-full py-3 rounded-xl bg-brand-surfaceLight hover:bg-brand-coral text-white font-bold text-sm border border-white/10 transition-colors flex items-center justify-center gap-2">
+                        <span>Pilih Paket</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                `;
+                servicesGrid.appendChild(card);
+
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = item.isCustomDomain
+                    ? `${item.name} — Mulai ${formatRupiah(item.price)} (menyesuaikan domain)`
+                    : `${item.name} — ${formatRupiah(item.price)} / ${item.unit}`;
+                serviceSelect.appendChild(opt);
+            });
+        }
+
+        // Filter Interaktif
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-gold', 'text-brand-bg', 'shadow-lg', 'shadow-brand-gold/20');
+                    b.classList.add('glass-card', 'text-slate-200');
+                });
+                btn.classList.add('active', 'bg-brand-gold', 'text-brand-bg', 'shadow-lg', 'shadow-brand-gold/20');
+                btn.classList.remove('glass-card', 'text-slate-200');
+
+                const filterValue = btn.dataset.filter;
+                document.querySelectorAll('.service-card').forEach(card => {
+                    if (filterValue === 'all' || card.dataset.category === filterValue) {
+                        card.classList.remove('hidden-card');
+                    } else {
+                        card.classList.add('hidden-card');
+                    }
+                });
+            });
+        });
+
+        // Pilih Paket dari Kartu
+        window.selectPackage = function(serviceId) {
+            serviceSelect.value = serviceId;
+            updateTotalPrice();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            serviceSelect.classList.add('ring-2', 'ring-brand-gold');
+            setTimeout(() => serviceSelect.classList.remove('ring-2', 'ring-brand-gold'), 1200);
+        };
+
+        // Simulasi Harga Otomatis
+        const fileQtyInput = document.getElementById('file-qty');
+        const liveTotalPrice = document.getElementById('live-total-price');
+        const liveTotalDesc = document.getElementById('live-total-desc');
+        const formTotalPrice = document.getElementById('form-total-price');
+        const domainNoteBox = document.getElementById('domain-note-box');
+
+        function updateTotalPrice() {
+            const service = servicesData.find(s => s.id === serviceSelect.value) || servicesData[0];
+            let qty = parseInt(fileQtyInput.value, 10);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            const total = service.price * qty;
+
+            const prefix = service.isCustomDomain ? 'Mulai ' : '';
+            liveTotalPrice.textContent = prefix + formatRupiah(total);
+            formTotalPrice.textContent = prefix + formatRupiah(total);
+            liveTotalDesc.textContent = `${service.name} × ${qty} ${service.unit}`;
+
+            if (service.isCustomDomain) {
+                domainNoteBox.classList.remove('hidden');
+            } else {
+                domainNoteBox.classList.add('hidden');
+            }
+        }
+
+        serviceSelect.addEventListener('change', updateTotalPrice);
+        fileQtyInput.addEventListener('input', updateTotalPrice);
+        document.getElementById('qty-minus').addEventListener('click', () => {
+            const current = parseInt(fileQtyInput.value, 10) || 1;
+            if (current > 1) {
+                fileQtyInput.value = current - 1;
+                updateTotalPrice();
+            }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+            const current = parseInt(fileQtyInput.value, 10) || 1;
+            if (current < 100) {
+                fileQtyInput.value = current + 1;
+                updateTotalPrice();
+            }
+        });
+
+        // Submit Form -> Modal Ringkasan & Link WA
+        const orderForm = document.getElementById('order-form');
+        const orderModal = document.getElementById('order-modal');
+        const modalSummary = document.getElementById('modal-summary');
+        const waRedirectLink = document.getElementById('wa-redirect-link');
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const service = servicesData.find(s => s.id === serviceSelect.value);
+            const qty = Math.max(1, parseInt(fileQtyInput.value, 10) || 1);
+            const total = service.price * qty;
+            const notes = document.getElementById('order-notes').value.trim() || '-';
+            const priceLabel = service.isCustomDomain 
+                ? `Mulai ${formatRupiah(total)} (menyesuaikan domain)` 
+                : formatRupiah(total);
+
+            modalSummary.innerHTML = `
+                <div class="flex justify-between gap-2"><span class="text-slate-400">Nama / IG:</span><strong class="text-right text-white">${name}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-400">Paket:</span><strong class="text-right text-white">${service.name}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-400">Jumlah:</span><strong class="text-right text-white">${qty} ${service.unit}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-400">Catatan:</span><span class="text-right max-w-[180px] truncate">${notes}</span></div>
+                <div class="pt-2 mt-2 border-t border-white/10 flex justify-between items-center">
+                    <span class="font-bold">Estimasi:</span>
+                    <span class="font-display font-bold text-base text-brand-gold text-right">${priceLabel}</span>
+                </div>
+            `;
+
+            const waMessage = `Halo *editindonk_*! Saya mau order layanan:\n\n` +
+                              `• *Nama / IG:* ${name}\n` +
+                              `• *Layanan:* ${service.name}\n` +
+                              `• *Jumlah:* ${qty} ${service.unit}\n` +
+                              `• *Estimasi Harga:* ${priceLabel}\n` +
+                              `• *Catatan:* ${notes}\n\n` +
+                              `Mohon info selanjutnya untuk kirim file & pembayaran. Terima kasih!`;
+
+            waRedirectLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+            orderModal.classList.remove('hidden');
+        });
+
+        function closeModal() { orderModal.classList.add('hidden'); }
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('cancel-modal').addEventListener('click', closeModal);
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) closeModal();
+        });
+
+        // Interactive Before / After Slider
+        const baSlider = document.getElementById('ba-slider');
+        const baAfterLayer = document.getElementById('ba-after-layer');
+        const baHandle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function setSliderPosition(clientX) {
+            const rect = baSlider.getBoundingClientRect();
+            let offsetX = clientX - rect.left;
+            if (offsetX < 0) offsetX = 0;
+            if (offsetX > rect.width) offsetX = rect.width;
+            const percentage = (offsetX / rect.width) * 100;
+            baHandle.style.left = `${percentage}%`;
+            baAfterLayer.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+        }
+
+        baSlider.addEventListener('mousedown', (e) => { isDragging = true; setSliderPosition(e.clientX); });
+        window.addEventListener('mousemove', (e) => { if (isDragging) setSliderPosition(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        baSlider.addEventListener('touchstart', (e) => { isDragging = true; if (e.touches[0]) setSliderPosition(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (isDragging && e.touches[0]) setSliderPosition(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Init
+        renderServices();
+        updateTotalPrice();
+    </script>
+</body>
+</html>
